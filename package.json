@@ -1,0 +1,42 @@
+{
+  "name": "windows12-os",
+  "version": "1.0.0",
+  "description": "Windows 12 — a macOS-style desktop OS in Electron with a real Chromium browser and Office apps.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "verify": "electron verify.js",
+    "dist": "electron-builder --win portable",
+    "dist:full": "electron-builder --win"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.windows12.os",
+    "productName": "Windows 12",
+    "files": [
+      "main.js",
+      "preload.js",
+      "webview-preload.js",
+      "index.html"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "portable": {
+      "artifactName": "Windows12-portable.exe"
+    }
+  }
+}
